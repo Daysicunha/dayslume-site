@@ -19,8 +19,8 @@ test('editorial hero offers a real feature and fits the digital reading architec
  assert.match(page,/href="assets\/css\/blog-showroom.css"/);
 });
 
-test('all six real articles and existing search/filter system remain in place',()=>{
- assert.equal((page.match(/<article class="blog-story/g)||[]).length,6);
+test('all seven real articles and existing search/filter system remain in place',()=>{
+ assert.equal((page.match(/<article class="blog-story/g)||[]).length,7);
  for(const category of ['estrategia','design','tecnologia','bastidores']){
   assert.match(page,new RegExp('data-blog-route="'+category+'"'));
   assert.match(page,new RegExp('data-filter="'+category+'"'));
