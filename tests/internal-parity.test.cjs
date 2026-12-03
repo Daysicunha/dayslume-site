@@ -8,9 +8,9 @@ const allHtml=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
  const p=path.join(dir,e.name);
  return e.isDirectory() ? (e.name==='.git' ? []: allHtml(p)): e.name.endsWith('.html')?[p]:[];
 });
-test('all 21 internal pages load the Home editorial visual system',()=>{
+test('all 22 internal pages load the Home editorial visual system',()=>{
  const pages=allHtml(root);
- assert.equal(pages.length,22);
+ assert.equal(pages.length,23);
  for(const page of pages.filter(p=>path.basename(p)!=='index.html')){
   const source=fs.readFileSync(page,'utf8');
   assert.match(source,/internal-home-parity\.css/);
@@ -62,16 +62,28 @@ test('all interior pages share the complete Home flagship design system',()=>{
 });
 
 
-test('logo do menu Home é o mesmo arquivo em todos os cabeçalhos e rodapés',()=>{
- const pages=allHtml(root);assert.equal(pages.length,22);
- const canonical='logohorizontalbranca.png';
+test('logo oficial nos rodapés e cabeçalhos, com wordmark editorial em Perspectivas',()=>{
+ const pages=allHtml(root);assert.equal(pages.length,23);
  for(const page of pages){
   const s=fs.readFileSync(page,'utf8');
+  const rel=path.relative(root,page).split(path.sep).join('/');
   const globalHeader=s.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0];
   const globalFooter=[...s.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)].at(-1)?.[0];
-  assert.ok(globalHeader && globalFooter,path.relative(root,page));
-  for(const part of [globalHeader,globalFooter]){
-   assert.match(part,/src="(?:\.\.\/)?assets\/images\/logohorizontalbranca\.png"/,path.relative(root,page));
+  assert.ok(globalHeader && globalFooter,rel);
+  const logo=/src="(?:\.\.\/)?assets\/images\/logohorizontalbranca\.png"/;
+  assert.match(globalFooter,logo,rel);
+  if(rel==='blog/futuro-dos-pequenos-negocios-2027.html'){
+   assert.match(globalHeader,/class="header p27-header"/,rel);
+   assert.match(globalHeader,/aria-label="DAYSLUME, início"/,rel);
+   assert.match(globalHeader,/class="p27-wordmark"[^>]*>DAYS<span>LUME<\/span>/,rel);
+   assert.doesNotMatch(globalHeader,/<img\b/,rel);
+   const cover=s.match(/<section class="hero blog-reading-hero p27-hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
+   assert.ok(cover,rel);
+   assert.doesNotMatch(cover,/<(?:img|figure)\b/,rel);
+   assert.match(cover,/href="\.\.\/blog\.html"/,rel);
+   assert.match(cover,/href="#diagnostico"/,rel);
+  }else{
+   assert.match(globalHeader,logo,rel);
   }
   assert.doesNotMatch(s,/dayslume-logo-horizontal-branca\.png/);
  }

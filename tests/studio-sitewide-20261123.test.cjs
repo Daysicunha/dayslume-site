@@ -26,11 +26,12 @@ const files=[
   "blog/ia-negocios-com-criterio.html",
   "blog/presenca-digital-estrategica.html",
   "blog/site-bonito-precisa-funcionar.html",
-  "blog/tecnologia-com-intencao.html"
+  "blog/tecnologia-com-intencao.html",
+  "blog/futuro-dos-pequenos-negocios-2027.html"
 ];
 const link=(html,href)=>html.includes('href="'+href+'"');
-test('studio 2026: todas as 22 páginas possuem navegação e rodapé com Studio',()=>{
-  assert.equal(files.length,22);
+test('studio 2026: todas as 23 páginas possuem navegação e rodapé com Studio',()=>{
+  assert.equal(files.length,23);
   for(const file of files){
     const html=read(file);
     const prefix=file.includes('/')?'../':'';
@@ -79,7 +80,7 @@ test('studio 2026: home e serviços direcionam para a página completa',()=>{
   assert.ok(about.includes('Conhecer identidade visual, artes e interfaces'));
   const map=read('sitemap.xml');
   assert.ok(map.includes('https://dayslume.daysicunha.com.br/studio-criativo.html'));
-  assert.equal((map.match(/<url>/g)||[]).length,22);
+  assert.equal((map.match(/<url>/g)||[]).length,23);
 });
 test('studio 2026: folhas de estilo isoladas e balanceadas',()=>{
   for(const sheet of ['assets/css/studio-sitewide-20261123.css','assets/css/studio-page-20261123.css']){
