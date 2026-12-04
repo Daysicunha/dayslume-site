@@ -61,9 +61,9 @@ test('studio 2026: URL relativa funciona em artigos e projeto detalhado',()=>{
 });
 test('studio 2026: página possui conteúdo original, SEO, serviços e ações acessíveis',()=>{
   const html=read('studio-criativo.html');
-  const expected=['id="studio-title"','id="servicos-criativos"','id="studio-services-title"','id="como-trabalhamos"','id="studio-faq-title"','Identidade Visual','Branding','Artes Digitais','Pacotes de Imagens','Design de Painéis','Assessoria Criativa','contato.html','https://wa.me/','aria-current="page"'];
+  const expected=['id="studio-title"','id="servicos-criativos"','id="studio-services-title"','id="como-trabalhamos"','id="studio-faq-title"','id="pacotes-identidade"','id="pacotes-artes"','id="pacotes-artes-mensais"','Design de Painéis','DAYSLUME <em>Presença','contato.html','https://wa.me/','aria-current="page"'];
   for(const name of expected)assert.ok(html.includes(name),'Missing '+name);
-  assert.equal((html.match(/class="studio-service-card"/g)||[]).length,4);
+  assert.equal((html.match(/class="studio-service-card"/g)||[]).length,12);
   assert.equal((html.match(/<details>/g)||[]).length,4);
   assert.equal((html.match(/<main\b/g)||[]).length,1);
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
@@ -96,11 +96,31 @@ test('studio 2026: folhas de estilo isoladas e balanceadas',()=>{
 test('Studio Criativo publica escopos finitos e não promete gestão de campanhas',()=>{
   const studio=read('studio-criativo.html');
   const services=read('servicos.html');
-  for(const term of ['Pacotes de Imagens','Painéis','Apps','Assessoria Criativa','Sem gestão diária']){
+  for(const term of ['Artes para redes','Painéis','Apps','Artes todo mês','sem renovação automática','não incluem postagem, gestão de perfil, anúncios']){
     assert.ok(studio.includes(term),term);
   }
-  assert.ok(studio.includes('Não assumimos publicação diária'));
+  assert.ok(studio.includes('Não assumimos postagem, gestão de perfil, atendimento ou campanhas.'));
   assert.ok(services.includes('sem assumir a operação diária'));
   assert.ok(!services.includes('DIREÇÃO DE ARTE E CAMPANHAS'));
   assert.ok(!services.includes('MARKETING DE CONTEÚDO E SOCIAL MEDIA'));
+});
+
+
+test('studio: preço fechado aparece no card e é levado ao WhatsApp',()=>{
+  const html=read('studio-criativo.html');
+  const cards=[...html.matchAll(/<article class="studio-service-card">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  const offers=[['Identidade Inicial','590'],['Identidade Essencial','990'],['Identidade Completa','1.690'],['Kit de 3 Artes','240'],['Kit de 6 Artes','420'],['Kit de 12 Artes','780'],['Plano de 3 meses','420','1.260'],['Plano de 6 meses','400','2.400'],['Plano de 9 meses','390','3.510'],['Plano de 12 meses','380','4.560']];
+  for(const [name,price,total] of offers){
+    const card=cards.find(s=>s.includes('<h4>'+name+'</h4>'));
+    assert.ok(card,name);
+    assert.ok(card.includes('>R$ '+price+'</strong>'),name);
+    const link=card.match(/https:\/\/wa\.me\/\d+\?text=([^"]+)/);
+    assert.ok(link,name);
+    const message=decodeURIComponent(link[1]);
+    if(total){
+      assert.ok(card.includes('Total do período: R$ '+total),name);
+      assert.ok(message.includes('quero o plano de 6 artes por mês por '+name.slice('Plano de '.length)+' (R$ '+price+' por mês; total R$ '+total+')'),name);
+    }else assert.ok(message.includes(name+' por R$ '+price),name);
+  }
+  assert.ok(!html.includes('Pedir orçamento'));
 });

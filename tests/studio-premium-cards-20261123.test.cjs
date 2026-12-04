@@ -40,7 +40,7 @@ test('studio: premium physical glass edge, neon accent and readable text',()=>{
     'var(--ds-neon-pink-rgb)',
     'inset 1px 1px 0'
   ]) assert.ok(color.includes(term),term);
-  assert.equal((html.match(/class="studio-service-card"/g)||[]).length,4);
+  assert.equal((html.match(/class="studio-service-card"/g)||[]).length,12);
   assert.ok(html.includes('studio-scene-card--front'));
   assert.ok(html.includes('studio-scene-card--side'));
 });
