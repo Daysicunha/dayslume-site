@@ -119,7 +119,7 @@ test('studio: preço fechado aparece no card e é levado ao WhatsApp',()=>{
     const message=decodeURIComponent(link[1]);
     if(total){
       assert.ok(card.includes('Total do período: R$ '+total),name);
-      assert.ok(message.includes(name.toLowerCase()+' (R$ '+price+' por mês; total R$ '+total+')'),name);
+      assert.ok(message.includes('quero o plano de 6 artes por mês por '+name.slice('Plano de '.length)+' (R$ '+price+' por mês; total R$ '+total+')'),name);
     }else assert.ok(message.includes(name+' por R$ '+price),name);
   }
   assert.ok(!html.includes('Pedir orçamento'));
