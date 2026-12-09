@@ -63,7 +63,7 @@ test('floating contact control retracts near contact and footer content on every
 test('hero foregrounds three accessible glass project simulations', () => {
   assert.ok(home.includes('hero--project-simulators'));
   for (const name of ['vitrini','agenda','caderneta']) assert.ok(home.includes('hero-projects__card--' + name));
-  assert.ok(home.includes('logohorizontalbranca.png'));
+  assert.ok(home.includes('logo-horizontal-marfim.svg'));
   assert.doesNotMatch(home, /class="cinema-signature"/);
   assert.doesNotMatch(home, /data-flower-petal|data-scroll-hero|data-hero-video/i);
   const css=fs.readFileSync(path.join(root,'assets','css','hero-project-simulators-20261118.css'),'utf8');
