@@ -70,7 +70,7 @@ test('logo oficial nos rodapés e cabeçalhos, com wordmark editorial em Perspec
   const globalHeader=s.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0];
   const globalFooter=[...s.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)].at(-1)?.[0];
   assert.ok(globalHeader && globalFooter,rel);
-  const logo=/src="(?:\.\.\/)?assets\/images\/idv-v01\/logohorizontalbranca\.png"/;
+  const logo=/src="(?:\.\.\/)?assets\/images\/idv-v02\/logohorizontalbranca\.png"/;
   assert.match(globalFooter,logo,rel);
   if(rel==='blog/futuro-dos-pequenos-negocios-2027.html'){
    assert.match(globalHeader,/class="header p27-header"/,rel);
@@ -88,7 +88,7 @@ test('logo oficial nos rodapés e cabeçalhos, com wordmark editorial em Perspec
   assert.doesNotMatch(s,/dayslume-logo-horizontal-branca\.png/);
  }
  const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
- assert.match(home,/"logo":"https:\/\/dayslume\.daysicunha\.com\.br\/assets\/images\/dayslume-logo-colorida-v01\.png"/);
+ assert.match(home,/"logo":"https:\/\/dayslume\.daysicunha\.com\.br\/assets\/images\/idv-v02\/dayslume-logo-horizontal-colorida\.png"/);
 });
 test('flores decorativas internas reutilizam exclusivamente as seis pétalas da Home',()=>{
  const p=read('assets/css/internal-home-parity.css');
