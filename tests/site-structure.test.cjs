@@ -162,7 +162,7 @@ test('home hero showcases three glass product previews with brand in header', ()
   const css = fs.readFileSync(path.join(root,'assets','css','hero-project-simulators-20261118.css'),'utf8');
   const motion = fs.readFileSync(path.join(root,'assets','js','hero-master-motion.js'),'utf8');
   assert.equal((home.match(/data-flower-petal\b/gi)||[]).length,0);
-  for(const value of ['hero--project-simulators','hero-projects__card--agenda','hero-projects__card--vitrini','hero-projects__card--caderneta','logohorizontalbranca.png'])assert.ok(home.includes(value),value);
+  for(const value of ['hero--project-simulators','hero-projects__card--agenda','hero-projects__card--vitrini','hero-projects__card--caderneta','logo-horizontal-marfim.svg'])assert.ok(home.includes(value),value);
   assert.doesNotMatch(home,/class="cinema-signature"|class=["']hero-background-image["']/i);
   for(const value of ['IntersectionObserver','prefers-reduced-motion: reduce'])assert.ok(motion.includes(value),value);
   for(const value of ['@media (prefers-reduced-motion:reduce)','@media (max-width:600px)'])assert.ok(css.includes(value),value);

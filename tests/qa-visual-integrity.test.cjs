@@ -18,7 +18,7 @@ test('header and footer share consistent, smaller DAYSLUME logo on eleven main p
  for(const p of pages){
   const html=read(p);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,p);
-  assert.match(html,/logohorizontalbranca\.png/,p);
+  assert.match(html,/logo-horizontal-marfim\.svg/,p);
   assert.equal((html.match(/class="floating-whatsapp"/g)||[]).length,1,p);
  }
  assert.match(internal,/brand-lockup\s*\{\s*width:clamp\(145px,10\.45vw,176px\)/);

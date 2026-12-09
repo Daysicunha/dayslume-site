@@ -49,7 +49,7 @@ test('section 02 keeps the two real service cards without floating data graphics
 
 test('Hero keeps three mineral-plum product interfaces and accessible mobile layout',()=>{
  const html=read('index.html'),css=read('assets/css/hero-project-simulators-20261118.css');
- for(const value of ['hero-projects__card--vitrini','hero-projects__card--agenda','hero-projects__card--caderneta','logohorizontalbranca.png'])assert.ok(html.includes(value),value);
+ for(const value of ['hero-projects__card--vitrini','hero-projects__card--agenda','hero-projects__card--caderneta','logo-horizontal-marfim.svg'])assert.ok(html.includes(value),value);
  for(const token of ['#6B536D','#D8B6A5','#F3EFE8','@media (max-width:600px)','grid-column:1/-1','prefers-reduced-motion:reduce'])assert.ok(css.includes(token),token);
  assert.doesNotMatch(html,/hero__split-panel/);
 });
