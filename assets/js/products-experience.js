@@ -46,13 +46,13 @@
         title:'Sua marca em uma página compacta.',
         description:'Reúna apresentação, links importantes e um contato principal em uma experiência feita para compartilhar na bio e em campanhas.',
         steps:['Vários canais sem uma entrada clara','VITRINI Link reúne os acessos','Mais clareza para iniciar o contato'],
-        cta:'Conhecer VITRINI Link ↗',href:'vitrini-link.html'
+        cta:'Ver modelos e comprar · R$ 99,90 ↗',href:'https://link.daysicunha.com.br/'
       },
       local: {
         title:'Um caminho para ser encontrado na região.',
-        description:'VITRINI Local é a proposta de descoberta de negócios próximos, reunindo informações, localização e contato. Consulte a disponibilidade atual.',
+        description:'VITRINI Local reúne negócios da região, localização e formas de contato. Na plataforma você pode buscar negócios ou anunciar o seu.',
         steps:['Negócio com pouca presença regional','VITRINI Local organiza a descoberta','O visitante encontra informações locais'],
-        cta:'Perguntar sobre VITRINI Local ↗',href:'contato.html'
+        cta:'Abrir o VITRINI Local ↗',href:'https://local.daysicunha.com.br/'
       }
     };
     const title = showcase.root.querySelector('[data-vitrini-title]');
