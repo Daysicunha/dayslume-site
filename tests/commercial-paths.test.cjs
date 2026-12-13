@@ -11,6 +11,7 @@ test('institutional VITRINI Link offers checkout, live models and secondary What
 test('showroom and packaged services send buyers to dedicated destinations',()=>{
  const js=read('assets/js/products-experience.js'), h=read('servicos.html');
  assert.ok(js.includes("href:'https://local.daysicunha.com.br/'"));
+ assert.ok(js.indexOf('link.href=data.href') < js.indexOf('    syncAnchor();'));
  assert.ok(js.includes("href:'https://link.daysicunha.com.br/'"));
  assert.ok(h.includes('href="studio-criativo.html#pacotes-identidade"'));
  assert.ok(h.includes('href="studio-criativo.html#pacotes-artes"'));
