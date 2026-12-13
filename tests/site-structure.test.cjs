@@ -55,7 +55,7 @@ test('all HTML pages have valid metadata, landmarks and local references', () =>
       const reference = match[1];
       if (/^(?:[a-z]+:|\/\/|#)/i.test(reference)) continue;
       const [pathname, fragment] = reference.split('#');
-      const target = pathname ? path.resolve(path.dirname(page), decodeURIComponent(pathname)) : page;
+      const target = pathname ? path.resolve(path.dirname(page), decodeURIComponent(pathname.split('?')[0])) : page;
       if (!fs.existsSync(target)) {
         errors.push(`${label}: missing ${reference}`);
         continue;

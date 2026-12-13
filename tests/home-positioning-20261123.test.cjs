@@ -23,7 +23,8 @@ test('branding + presença digital no mesmo estúdio e CTAs reais de contato', (
   for (const s of ['IDENTIDADE VISUAL E DESIGN','EXPERIÊNCIAS DIGITAIS','Identidade visual e branding','Artes digitais e pacotes de imagens','Design de painéis e apps','Sites, landing pages e catálogos','Sistemas e automações sob medida']) {
     assert.ok(seg.includes(s),s);
   }
-  assert.equal((seg.match(/href="#contato"/g) || []).length,3);
+  assert.equal((seg.match(/href="#contato"/g) || []).length,2);
+  assert.ok(seg.includes('href="studio-criativo.html#pacotes-identidade"'));
   assert.ok(html.includes('id="contato"'));
 });
 

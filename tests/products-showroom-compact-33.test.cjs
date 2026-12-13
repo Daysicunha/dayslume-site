@@ -24,7 +24,7 @@ test('Ato IV keeps semantic titles and two actual ecosystem cards, links and sta
   assert.equal((section.match(/class="products-heading-tile /g)||[]).length,2);
   assert.equal((section.match(/<article class="solution-card solution-/g)||[]).length,2);
   assert.equal((section.match(/class="ecosystem-logo" aria-hidden="true"/g)||[]).length,2);
-  for (const href of ['vitrini.html','vitrini-link.html','solucoes.html#vitrini-local','solucoes.html#engreni-agenda','solucoes.html#engreni-nauta','solucoes.html#ritmo-produto']) {
+  for (const href of ['vitrini.html','vitrini-link.html','https://local.daysicunha.com.br/','solucoes.html#engreni-agenda','solucoes.html#engreni-nauta','solucoes.html#ritmo-produto']) {
     assert.ok(section.includes('href="'+href+'"'),href);
   }
 });
