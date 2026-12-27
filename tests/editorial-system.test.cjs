@@ -48,7 +48,10 @@ test('floating contact control uses the DAYSLUME text treatment', () => {
 
   for (const page of htmlFiles(root)) {
     const source = fs.readFileSync(page, 'utf8');
-    assert.equal((source.match(/class=["']floating-whatsapp["']/g) || []).length, 1, path.relative(root, page));
+    const isVirada = page === path.join(root, 'virada-2027.html');
+    // The campaign has one dedicated sticky purchase control, never a second floating CTA.
+    assert.equal((source.match(/class=["']floating-whatsapp["']/g) || []).length, isVirada ? 0 : 1, path.relative(root, page));
+    if (isVirada) assert.equal((source.match(/class="sticky" aria-label="Compra rápida"/g) || []).length, 1);
   }
 });
 
