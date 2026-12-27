@@ -14,7 +14,7 @@ const findHtml=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(item=>{
 
 test('CSS cleanup removes only abandoned files while keeping all referenced stylesheets',()=>{
  const pages=findHtml(root);
- assert.equal(pages.length,23);
+ assert.equal(pages.length,24); // 23 institutional pages + the isolated VIRADA campaign
  const loaded=new Set();
  for(const p of pages){
   const source=fs.readFileSync(p,'utf8');

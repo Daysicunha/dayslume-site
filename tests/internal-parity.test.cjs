@@ -8,8 +8,10 @@ const allHtml=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
  const p=path.join(dir,e.name);
  return e.isDirectory() ? (e.name==='.git' ? []: allHtml(p)): e.name.endsWith('.html')?[p]:[];
 });
+// The campaign uses the approved standalone purchase design, not the institutional header/nav.
+const institutionalHtml=()=>allHtml(root).filter(p=>p!==path.join(root,'virada-2027.html'));
 test('all 22 internal pages load the Home editorial visual system',()=>{
- const pages=allHtml(root);
+ const pages=institutionalHtml();
  assert.equal(pages.length,23);
  for(const page of pages.filter(p=>path.basename(p)!=='index.html')){
   const source=fs.readFileSync(page,'utf8');
@@ -55,7 +57,7 @@ test('all interior pages share the complete Home flagship design system',()=>{
  assert.match(parity,/body\.blog-index \.blog-hero/);
  assert.match(parity,/body\.vl-page \.vl-page-hero/);
  assert.match(parity,/\.header~main>\.hero\s*\{\s*position:relative/);
- for(const page of allHtml(root).filter(p=>path.basename(p)!=='index.html')){
+ for(const page of institutionalHtml().filter(p=>path.basename(p)!=='index.html')){
   const source=fs.readFileSync(page,'utf8');
   assert.match(source,/internal-home-parity\.css/,path.relative(root,page));
  }
@@ -63,7 +65,7 @@ test('all interior pages share the complete Home flagship design system',()=>{
 
 
 test('logo oficial nos rodapés e cabeçalhos, com wordmark editorial em Perspectivas',()=>{
- const pages=allHtml(root);assert.equal(pages.length,23);
+ const pages=institutionalHtml();assert.equal(pages.length,23);
  for(const page of pages){
   const s=fs.readFileSync(page,'utf8');
   const rel=path.relative(root,page).split(path.sep).join('/');

@@ -13,6 +13,7 @@ function filesIn(dir, extension) {
   });
 }
 
+const campaignPage = path.join(root, 'virada-2027.html');
 const pages = filesIn(root, '.html');
 const sources = new Map(pages.map((page) => [page, fs.readFileSync(page, 'utf8')]));
 
@@ -81,6 +82,11 @@ test('sitemap contains only existing pages and matches their canonical URLs', ()
   const sitemapUrls = new Set(locations);
   for (const [page, source] of sources) {
     const canonical = source.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i)?.[1];
+    if (page === campaignPage) {
+      if (!/<meta name="robots" content="noindex,follow">/.test(source)) errors.push('VIRADA draft must be noindex before commercial validation');
+      if (canonical && sitemapUrls.has(canonical)) errors.push('VIRADA draft must not be in sitemap');
+      continue;
+    }
     if (canonical && !sitemapUrls.has(canonical)) {
       errors.push(`${path.relative(root, page)}: canonical missing from sitemap`);
     }
@@ -106,6 +112,7 @@ test('every page loads the official palette last and uses the deep-ink browser t
 
   for (const [page, source] of sources) {
     const label = path.relative(root, page);
+    if (page === campaignPage) continue; // verified by the dedicated campaign test below
     const stylesheets = [...source.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["'][^>]*>/gi)]
       .map((match) => match[1]);
     const paletteLinks = stylesheets.filter((href) => /(?:^|\/)brand-palette\.css$/i.test(href));
@@ -175,4 +182,30 @@ test('home static content is not exposed as a fake control or viewport-height se
   assert.doesNotMatch(home, /<button\b[^>]*class=["'][^"']*manifest-item/i);
   assert.doesNotMatch(home, /<li\b[^>]*tabindex=/i);
   assert.doesNotMatch(rhythm, /min-(?:block-size|height)\s*:[^;]*(?:svh|vh)/i);
+});
+
+test('VIRADA campaign preserves the approved design with launch gating', () => {
+  const source = sources.get(campaignPage);
+  assert.ok(source, 'Missing campaign');
+  assert.match(source, /<body data-template="virada-campaign">/);
+  assert.match(source, /<meta name="robots" content="noindex,follow">/);
+  assert.match(source, /<meta name="theme-color" content="#38212f">/);
+  assert.match(source, /--plum:#38212f;--dark:#2c1826;--ink:#34212f;--cream:#fbf4ee/);
+  assert.match(source, /src="assets\/images\/idv-v02\/logo-horizontal-marfim\.svg" alt="DAYSLUME"/);
+  assert.match(source, /src="assets\/images\/virada\/virada-logo-horizontal\.png" alt="VIRADA 2027"/);
+  assert.ok(fs.existsSync(path.join(root, 'assets/images/virada/virada-logo-horizontal.png')));
+  assert.doesNotMatch(source, /href=["']https:\/\/chk\.eduzz\.com\//);
+  assert.match(source, /checkout: https:\/\/chk\.eduzz\.com\/797ZAYK10E/);
+  assert.equal((source.match(/class="cta" disabled/g) || []).length, 3);
+  assert.equal((source.match(/class="sticky" aria-label="Compra rápida"/g) || []).length, 1);
+  assert.doesNotMatch(source, /class="floating-whatsapp"/);
+  assert.match(source, /R\$ 14,99/);
+  assert.match(source, /A compra do miniapp ainda não está disponível/);
+  assert.match(source, /O checkout atual entrega o planner em ZIP/);
+  assert.match(source, /A entrega web, o acesso de compradores e a recuperação dos dados ainda estão em homologação/);
+  assert.match(source, /Representações ilustrativas da versão web em teste/);
+  for (const heading of ['Hoje, do seu jeito','Planejar','Minhas metas','Hábitos','Mapa dos sonhos','Meu ano']) {
+    assert.ok(source.includes('<h3>' + heading + '</h3>'), heading);
+  }
+  assert.match(source, /mailto:dayslumee@gmail\.com/);
 });
